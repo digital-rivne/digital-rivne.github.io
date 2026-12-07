@@ -1,0 +1,120 @@
+media:
+  input: img
+  output: img
+
+content:
+  - name: site
+    label: Вміст сайту
+    type: file
+    path: content.json
+    format: json
+    fields:
+      - name: site
+        type: object
+        label: Загальне
+        fields:
+          - name: title
+            type: string
+            label: Заголовок сайту
+          - name: lead
+            type: text
+            label: Вступний текст
+      - name: topics
+        type: object
+        label: Теми пам’ятки
+        list: true
+        fields:
+          - name: title
+            type: string
+            label: Назва теми
+          - name: subtitle
+            type: string
+            label: Підзаголовок теми
+          - name: cards
+            type: object
+            label: Картки
+            list: true
+            fields:
+              - name: icon
+                type: select
+                label: Іконка
+                options:
+                  values:
+                    - { value: mail, label: Лист }
+                    - { value: bug, label: Вірус }
+                    - { value: phone, label: Телефон }
+                    - { value: wifi, label: Wi-Fi }
+                    - { value: key, label: Ключ }
+                    - { value: copy, label: Копії }
+                    - { value: lock, label: Замок }
+                    - { value: shield, label: Щит }
+                    - { value: alert, label: Увага }
+                    - { value: link, label: Посилання }
+                    - { value: clip, label: Скріпка }
+                    - { value: inbox, label: Скринька }
+                    - { value: tag, label: Мітка }
+                    - { value: server, label: Сервер }
+                    - { value: send, label: Надіслати }
+                    - { value: trash, label: Кошик }
+                    - { value: refresh, label: Оновлення }
+                    - { value: phone2, label: Смартфон }
+                    - { value: grid, label: Застосунки }
+                    - { value: home, label: Дім }
+                    - { value: plug, label: Кабель }
+                    - { value: eye, label: Око }
+                    - { value: user, label: Людина }
+              - name: title
+                type: string
+                label: Заголовок картки
+              - name: short
+                type: text
+                label: Короткий опис на картці
+              - name: example
+                type: text
+                label: Короткий приклад на картці
+              - name: details
+                type: object
+                label: Пояснення у вікні «Детальніше»
+                list: true
+                fields:
+                  - name: heading
+                    type: string
+                    label: Підзаголовок блоку
+                  - name: items
+                    type: string
+                    label: Пункти
+                    list: true
+              - name: example_full
+                type: text
+                label: Розгорнутий приклад у вікні
+              - name: tip
+                type: text
+                label: Блок «Головне» (необов’язково)
+      - name: quiz
+        type: object
+        label: Тест
+        list: true
+        fields:
+          - name: question
+            type: text
+            label: Запитання
+          - name: options
+            type: string
+            label: Варіанти відповідей
+            list: true
+          - name: correct
+            type: number
+            label: Номер правильної відповіді (1, 2, 3…)
+          - name: explanation
+            type: text
+            label: Пояснення
+      - name: contact
+        type: object
+        label: Контакти
+        fields:
+          - name: it
+            type: string
+            label: Внутрішній номер ІТ-служби
+          - name: extra
+            type: text
+            label: Додатковий текст (необов’язково)
