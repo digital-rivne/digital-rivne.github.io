@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Цифрова Рівненщина — Кібергігієна</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE a hacker-portal for civil servants: confident, a bit playful, still official
+   IDEA the brand's night circuit board, laid out like a cyber-security portal (big gradient headline, tagged article cards)
+   PICTURE hero: an original hacker cat in a hoodie at a laptop, sitting on lit circuit traces
+   COLOUR night navy #06122A, electric blue #1A8CFF, cyan #4FC3F7; danger red for incidents
+   TYPE Roboto 900/800 display, Roboto text (as on the reference portal)
+   LAYOUT laptop: headline left, cat right; cards in 4-col grid; phone: stacked */
+:root{color-scheme:dark;--bg:#06122A;--bg2:#0A1833;--panel:rgba(255,255,255,.035);--line:#1C355F;--line2:#2B4F86;--ink:#F2F7FF;--soft:#A9C4E0;--mute:#7E97B8;--blue:#1A8CFF;--cyan:#4FC3F7;--ok:#37D399;--bad:#FF6B6B}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cyan)}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+
+header.top{position:sticky;top:0;z-index:30;background:rgba(6,18,42,.72);backdrop-filter:blur(12px);border-bottom:1px solid rgba(79,195,247,.12)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:70px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 14px rgba(26,140,255,.55)}
+.brand b{display:block;font-size:16px;font-weight:800}
+.brand small{display:block;color:var(--mute);font-size:12px;line-height:1.3;max-width:290px}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;font-weight:500;font-size:15px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--cyan)}
+nav a.on{border-bottom-color:var(--blue);color:#fff}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:5px;border:1px solid var(--line2);background:transparent;color:var(--ink);font-weight:500;text-decoration:none}
+.btn.p{background:linear-gradient(266deg,#0A4FAE 0%,#3FA9FF 100%);border-color:#59B8FF}
+.btn:hover{filter:brightness(1.15)}
+.btn .bi{width:19px;height:19px;flex:none}
+.btn.test{background:linear-gradient(266deg,#E89A00 0%,#FFC93D 100%);border-color:#FFD76E;color:#1B1400;font-weight:700;box-shadow:0 0 18px rgba(255,190,40,.28)}
+.btn.alert{background:linear-gradient(266deg,#B32D3A 0%,#FF5F68 100%);border-color:#FF8A90;color:#fff;font-weight:700;box-shadow:0 0 18px rgba(255,80,90,.28)}
+.btn.p{font-weight:700}
+.btn:disabled{opacity:.35;cursor:default;filter:none}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.btn.danger{color:var(--bad);border-color:rgba(255,107,107,.45)}
+.ebtn{min-height:40px;border-color:var(--cyan);color:var(--cyan)}
+.ebtn[hidden]{display:none}
+
+.view{display:none}.view.on{display:block}
+.hero{position:relative;background:radial-gradient(1000px 560px at 75% 40%,rgba(26,140,255,.16),transparent 70%),linear-gradient(180deg,#0A1C41,var(--bg))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;padding-top:clamp(32px,5vw,64px);padding-bottom:clamp(28px,4vw,48px)}
+.hero h1{font-size:clamp(40px,6.2vw,72px);font-weight:900;letter-spacing:-.02em;line-height:1.02;background:linear-gradient(91deg,#5E7FAF -10%,#FFFFFF 30%,#9FD8FF 70%,#4FC3F7 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance}
+.lead{color:var(--soft);font-size:19px;max-width:32em;margin:20px 0 26px}
+.lead mark{background:none;color:var(--cyan);font-weight:700;padding:0 0 3px;background-image:linear-gradient(90deg,var(--blue),var(--cyan));background-size:100% 3px;background-repeat:no-repeat;background-position:0 100%}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.prog{display:flex;align-items:center;gap:14px;margin-top:26px;max-width:480px}
+.prog .bar{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));box-shadow:0 0 10px var(--blue);transition:width .4s}
+.prog b{font-size:14px;color:var(--soft);font-weight:500;white-space:nowrap}
+.fig{position:relative;display:flex;justify-content:center;align-items:flex-end}
+.fig::before{content:"";position:absolute;left:50%;top:46%;width:82%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(26,140,255,.55),rgba(26,140,255,.18) 55%,transparent 100%);pointer-events:none}
+.catimg{position:relative;width:100%;max-width:600px;height:auto;display:block;-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,#000 80%,transparent 100%)}
+
+.band{padding:clamp(34px,4.5vw,64px) 0}
+.sh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.sq{width:34px;height:34px;border-radius:5px;display:grid;place-items:center;background:linear-gradient(135deg,#0A4FAE,#3FA9FF);flex:none}
+.sq svg{width:20px;height:20px;color:#fff}
+.sh h2{font-size:clamp(26px,3.2vw,34px);font-weight:800}
+.sh .more-link{margin-left:auto;color:var(--cyan);text-decoration:none;font-weight:500;font-size:15px}
+.sub{color:var(--soft);margin:0 0 20px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0 6px}
+.chip{min-height:38px;padding:0 14px;border-radius:5px;border:1px solid var(--line2);background:rgba(10,24,51,.6);color:var(--soft);font-size:14px}
+.chip.on{background:linear-gradient(266deg,#0A4FAE,#3FA9FF);border-color:#59B8FF;color:#fff}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line2);border-radius:5px;padding:0 12px;min-height:44px;width:min(330px,100%)}
+.search input{flex:1;background:none;border:0;color:var(--ink);font:16px Roboto,sans-serif;outline:none;min-height:42px}
+.topic{margin-top:22px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02);transition:border-color .2s}
+.topic:first-child{margin-top:8px}
+.topic.open{border-color:var(--line2);background:rgba(26,140,255,.04)}
+.th{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:20px 22px;min-height:72px;border-radius:10px}
+.th:hover .tt{color:var(--cyan)}
+.th .tx{flex:1;min-width:0}
+.th .tt{display:block;font-size:clamp(19px,2.2vw,23px);font-weight:800;line-height:1.25;transition:color .2s}
+.th .ts{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+.th .tc{flex:none;font-size:13px;color:var(--mute);white-space:nowrap}
+.chev{flex:none;width:40px;height:40px;border-radius:6px;display:grid;place-items:center;border:1px solid var(--line2);color:var(--cyan);transition:transform .25s,background .2s}
+.chev svg{width:20px;height:20px}
+.topic.open .chev{transform:rotate(180deg);background:rgba(26,140,255,.15)}
+.tbody{display:none;padding:4px 22px 24px}
+.topic.open .tbody{display:block}
+.card.hit{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 0 18px rgba(79,195,247,.25)}
+.found{color:var(--soft);font-size:14px;margin:14px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--blue);transform:translateY(-3px)}
+.thumb{position:relative;height:124px;background:radial-gradient(160px 110px at 30% 60%,rgba(26,140,255,.45),transparent 70%),linear-gradient(135deg,#0B2350,#061430);border-bottom:1px solid var(--line);overflow:hidden}
+.thumb svg.pcb{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.thumb .big{position:absolute;left:18px;bottom:16px;width:56px;height:56px;border-radius:12px;display:grid;place-items:center;background:rgba(6,18,42,.75);border:1px solid rgba(79,195,247,.5);box-shadow:0 0 18px rgba(26,140,255,.5);color:var(--cyan)}
+.thumb .big svg{width:30px;height:30px}
+.tags{position:absolute;top:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-size:12px;font-weight:500;padding:3px 9px;border-radius:4px;background:rgba(6,18,42,.78);border:1px solid rgba(79,195,247,.45);color:#DDEFFF;white-space:nowrap}
+.cb{padding:16px 16px 12px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cb h3{font-size:17px;font-weight:700;line-height:1.3}
+.cb p{margin:0;color:var(--soft);font-size:14.5px}
+.ex{background:rgba(79,195,247,.07);border-left:3px solid var(--cyan);border-radius:4px;padding:9px 11px;font-size:13.5px;color:var(--ink)}
+.ex b{display:block;font-size:11.5px;color:var(--cyan);margin-bottom:2px}
+.meta{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:6px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.meta .more{margin-left:auto;background:none;border:0;color:var(--cyan);font-weight:500;min-height:40px;padding:0}
+.read{color:var(--ok);display:none}.card.done .read{display:inline}
+.empty{color:var(--soft);padding:30px 0;display:none}
+
+dialog{border:1px solid var(--line2);border-radius:10px;background:var(--bg2);color:var(--ink);padding:0;width:min(620px,calc(100% - 32px));max-height:86vh;box-shadow:0 0 0 1px rgba(26,140,255,.2),0 24px 80px rgba(0,0,0,.65)}
+dialog::backdrop{background:rgba(2,8,20,.72);backdrop-filter:blur(3px)}
+#dlg[open]{animation:pop .18s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mh{display:flex;gap:14px;align-items:center;padding:20px 22px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg2)}
+.mh .big{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;border:1px solid rgba(79,195,247,.5);color:var(--cyan);flex:none}
+.mh .big svg{width:24px;height:24px}
+.mh small{color:var(--cyan);font-size:13px;display:block}
+.mh h3{font-size:21px;font-weight:800}
+.x{margin-left:auto;width:42px;height:42px;border-radius:5px;border:1px solid var(--line2);background:none;color:var(--soft);font-size:17px;flex:none}
+.mb{padding:16px 22px;overflow:auto}
+.mb h4{margin:14px 0 6px;font-size:15px}
+.mb ul{margin:0;padding-left:20px;color:var(--soft)}
+.mb li{margin:4px 0}
+.tip{margin-top:14px;background:rgba(26,140,255,.14);border:1px solid rgba(26,140,255,.35);border-radius:6px;padding:11px 13px;font-size:15px}
+.mf{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;padding:14px 22px 18px;border-top:1px solid var(--line)}
+
+/* test */
+.qbox{max-width:760px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,3vw,30px);margin-top:14px}
+.qtop{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);margin-bottom:10px}
+.qbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:22px}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .3s}
+.qq{font-size:clamp(19px,2.2vw,23px);font-weight:700;line-height:1.35;margin:0 0 18px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:8px 0;min-height:52px;padding:12px 16px;border-radius:6px;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);font-size:16px}
+.opt .l{width:28px;height:28px;border-radius:4px;display:grid;place-items:center;border:1px solid var(--line2);font-weight:700;font-size:13px;flex:none;color:var(--cyan)}
+.opt:not(:disabled):hover{border-color:var(--blue)}
+.opt.sel{border-color:var(--cyan);background:rgba(79,195,247,.12)}
+.opt.sel .l{background:var(--cyan);color:#06122A;border-color:var(--cyan)}
+.qdots{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
+.qdots button{width:36px;height:36px;border-radius:5px;border:1px solid var(--line2);background:none;color:var(--mute);font-size:13px;font-weight:700}
+.qdots button.a{background:rgba(79,195,247,.15);color:var(--ink);border-color:rgba(79,195,247,.5)}
+.qdots button.c{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}
+.qwarn{margin-top:14px;padding:12px 14px;border-radius:6px;background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.4);color:var(--ink);font-size:15px}
+.why{margin-top:14px;padding:12px 14px;border-radius:6px;background:rgba(26,140,255,.12);color:var(--soft);font-size:15px}
+.qnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}
+.res{text-align:left}
+.res .score{font-size:clamp(48px,8vw,80px);font-weight:900;line-height:1;background:linear-gradient(91deg,#fff,#4FC3F7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rl{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.rl li{border:1px solid var(--line);border-left-width:4px;border-radius:6px;padding:12px 14px;background:var(--bg2)}
+.rl li.y{border-left-color:var(--ok)}
+.rl li.n{border-left-color:var(--bad)}
+.rl .rq{font-weight:700;margin-bottom:6px}
+.rl .ra{font-size:14.5px;color:var(--soft);margin:2px 0}
+.rl .ra b{color:var(--ink)}
+.rl .st{font-weight:700}
+.rl li.y .st{color:var(--ok)}
+.rl li.n .st{color:var(--bad)}
+.rl .rw{font-size:14px;color:var(--mute);margin-top:6px}
+
+/* incident */
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:s}
+.step{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;align-content:start;column-gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:5px;background:linear-gradient(135deg,#B32D3A,#FF6B6B);font-weight:900}
+.step h3{font-size:17px;line-height:1.25;margin:0;min-height:44px;display:flex;align-items:center}
+.step p{grid-column:1/-1;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+.src{font-size:13px;color:var(--mute);margin-top:14px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:8px}
+.lk{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.lk .when{font-size:13px;color:var(--cyan);font-weight:500}
+.lk h3{font-size:20px;font-weight:800}
+.lk p{margin:0;color:var(--soft);font-size:15px}
+.ct{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.ct span,.ct a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:5px;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);font-size:14px;text-decoration:none}
+.ct a{border-color:#59B8FF}
+.ct button{min-height:40px;border-radius:5px;border:1px solid var(--line2);background:none;color:var(--soft);padding:0 10px;font-size:13px}
+
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:14px;margin-top:20px}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.brand small{display:none}nav a{padding:8px 8px;font-size:14px}.search{margin-left:0;width:100%}.lead{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#pamyatka"><img src="img/logo.jpg" alt="Логотип Цифрова Рівненщина"><span><b>Цифрова Рівненщина</b><small>Департамент цифрової трансформації та суспільних комунікацій</small></span></a>
+  <nav><a href="#pamyatka" data-v="home">Пам’ятка</a><a href="#test" data-v="test">Пройти тест</a><a href="#kiberintsydent" data-v="kiber">Кіберінцидент</a></nav>
+  
+</div></header>
+
+<main>
+<section class="view" id="v-home">
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1 id="h1">Пам’ятка з кібергігієни</h1>
+      <p class="lead" id="lead"></p>
+      <div class="cta"><a class="btn p" href="#cards"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>Читати пам’ятку</a><a class="btn test" href="#test"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Пройти тест</a><a class="btn alert" href="#kiberintsydent"><svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Що робити при кіберінциденті</a></div>
+      <div class="prog"><div class="bar"><i id="pb"></i></div><b id="pc">0 з 24 прочитано</b></div>
+    </div>
+    <div class="fig"><img class="catimg" src="img/cat.webp" alt="Кіт-хакер у худі за ноутбуком"></div>
+  </div></div>
+  <div class="band" id="cards"><div class="wrap">
+    <div class="sh"><span class="sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><h2>Картки пам’ятки</h2></div>
+    <div class="tools"><div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Пошук: пароль, Wi-Fi, вкладення…" aria-label="Пошук по пам’ятці"></label></div>
+    <div id="topics"></div>
+    <p class="found" id="found"></p>
+    <p class="empty" id="empty">Нічого не знайдено. Спробуйте інше слово.</p>
+  </div></div>
+</section>
+
+<section class="view" id="v-test"><div class="band"><div class="wrap">
+  <div class="sh"><span class="sq" style="background:linear-gradient(135deg,#E89A00,#FFC93D)"><svg viewBox="0 0 24 24" fill="none" stroke="#1B1400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><h2>Пройти тест</h2></div>
+  <p class="sub" id="qsub"></p>
+  <div class="qbox" id="qbox"></div>
+</div></div></section>
+
+<section class="view" id="v-kiber"><div class="band"><div class="wrap">
+  <div class="sh"><span class="sq" style="background:linear-gradient(135deg,#B32D3A,#FF6B6B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><h2>Що робити у разі кіберінциденту</h2></div>
+  <p class="sub">Кіберінцидент — подія, що загрожує доступності, цілісності чи конфіденційності інформації: зараження комп’ютера, шифрування файлів, компрометація пароля, підозріла активність у системі.</p>
+  <div class="plan">
+    <div class="step"><h3>Зберігайте спокій</h3><p>Не ухвалюйте поспішних рішень, що можуть погіршити ситуацію: не сплачуйте викуп, не видаляйте файли й листи.</p></div>
+    <div class="step"><h3>Зафіксуйте деталі</h3><p>Час виявлення, підозрілі дії, зміни в роботі системи. За можливості сфотографуйте екран.</p></div>
+    <div class="step"><h3>Ізолюйте пристрій</h3><p>Від’єднайте уражений пристрій від мережі — мережевий кабель і Wi-Fi, — щоб зупинити поширення атаки.</p></div>
+    <div class="step"><h3>Повідомте невідкладно</h3><p>Відповідальній особі з кіберзахисту / ІТ-службі. Про кіберінциденти в установі інформують CERT-UA.</p></div>
+    <div class="step"><h3>Збережіть докази</h3><p>Не видаляйте підозрілі файли й повідомлення: журнали подій і зразки файлів потрібні фахівцям CERT-UA для аналізу.</p></div>
+  </div>
+  <p class="src">Складено за рекомендаціями CERT-UA та Держспецзв’язку: <a href="https://www.kmu.gov.ua/news/derzhspetszviazku-iak-cert-ua-reahuie-na-kiberintsydenty-vid-povidomlennia-do-likvidatsii-naslidkiv" target="_blank" rel="noopener">«Як CERT-UA реагує на кіберінциденти»</a>.</p>
+
+  <div class="sh" style="margin-top:44px"><span class="sq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><h2>Куди звертатися</h2></div>
+  <div class="links">
+    <div class="lk"><span class="when">Першочергово — будь-яка підозра на роботі</span><h3>ІТ-служба / відповідальна особа з кіберзахисту</h3><p>Повідомте про кіберінцидент у своїй установі: фахівці ізолюють загрозу та поінформують CERT-UA.</p><div class="ct" id="itct"></div></div>
+    <div class="lk"><span class="when">Кіберінциденти в держустановах і організаціях</span><h3>CERT-UA</h3><p>Національна команда реагування на кіберінциденти, кібератаки, кіберзагрози, діє при Держспецзв’язку. Допомагає ідентифікувати загрозу та ліквідувати наслідки.</p><div class="ct"><a href="https://cert.gov.ua" target="_blank" rel="noopener">cert.gov.ua ↗</a><span>incidents@cert.gov.ua</span><button data-copy="incidents@cert.gov.ua">Копіювати</button></div></div>
+    <div class="lk"><span class="when">Шахрайство та кіберзлочини</span><h3>Кіберполіція</h3><p>Якщо вас ошукали онлайн, викрали акаунт чи кошти, або йдеться про інший кіберзлочин. Приймає звернення на сайті, поштою та телефоном.</p><div class="ct"><a href="https://cyberpolice.gov.ua" target="_blank" rel="noopener">cyberpolice.gov.ua ↗</a><span>0 800 505 170</span><span>callcenter@cyberpolice.gov.ua</span><button data-copy="callcenter@cyberpolice.gov.ua">Копіювати</button></div></div>
+  </div>
+  <p class="src" id="cpm"></p>
+</div></div></section>
+</main>
+
+<footer><div class="wrap"><span>© Департамент цифрової трансформації та суспільних комунікацій</span></div></footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="mh"><div class="big" id="di"></div><div><small id="ds"></small><h3 id="dt"></h3></div><button class="x" id="dx" aria-label="Закрити">✕</button></div>
+  <div class="mb" id="db"></div>
+  <div class="mf"><button class="btn" id="dp">← Попередня</button><button class="btn p" id="dok">Зрозуміло</button><button class="btn" id="dn">Наступна →</button></div>
+</dialog>
+
+
+
+<script>
+{
+const I={mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',bug:'<rect x="8" y="6" width="8" height="14" rx="4"/><path d="M12 20v-9M8 10H4M20 10h-4M8 15H4M20 15h-4M9 4l1.5 2M15 4l-1.5 2"/>',phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',wifi:'<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/>',key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/>',copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h11"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',alert:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',clip:'<path d="m21.4 11-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/>',inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',tag:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/>',server:'<rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/>',send:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/>',refresh:'<path d="M21 12a9 9 0 0 1-15.5 6.3L3 16M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/>',phone2:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',home:'<path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/>',plug:'<path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0zM12 17v5"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]||I.shield}</svg>`;
+const T=[
+{t:"Типові кіберзагрози",s:"Знання механізмів атак — передумова їх своєчасного розпізнавання.",c:[
+{i:"mail",t:"Фішинг (phishing)",b:"Різновид атак соціальної інженерії: зловмисник видає себе за довірену особу чи установу, щоб отримати облікові, персональні або платіжні дані.",e:"Лист від імені «ІТ-відділу» з вимогою пройти автентифікацію через нібито переповнену скриньку.",d:[["Характерні ознаки",["Адреса відправника не відповідає офіційному домену установи.","Вимога негайних дій під загрозою негативних наслідків (блокування облікового запису тощо).","Запит на розкриття облікових даних або перехід за зовнішнім посиланням.","Той самий прийом використовують в інших каналах: SMS (смішинг, smishing) та голосові дзвінки (вішинг, vishing)."]],["Порядок дій",["Не відповідати на повідомлення й не переходити за посиланнями.","Верифікувати запит через незалежний канал зв’язку — телефоном або особисто.","Повідомити відповідальну особу з кіберзахисту."]]],x:"Від: «ІТ-відділ» <it-support@roda-gov.com.ua>. «Ваша поштова скринька переповнена. Пройдіть автентифікацію за посиланням протягом 2 годин, інакше листи буде видалено». Домен відправника не належить установі, а вимога ввести пароль за посиланням є ознакою фішингу.",p:"Легітимні служби не запитують облікові дані електронною поштою."},
+{i:"bug",t:"Шкідливе програмне забезпечення (malware)",b:"Програмний код, призначений для несанкціонованого доступу, порушення роботи або пошкодження інформаційних систем. Поширюється через вкладення, завантаження та скомпрометовані сайти.",e:"Вкладення «Наказ_про_премії.pdf.exe» — виконуваний файл, замаскований під документ.",d:[["Основні різновиди",["Вірус — самовідтворюваний код, що впроваджується в інші файли.","Троянська програма (trojan) — шкідливий код, замаскований під легітимне ПЗ.","Програма-вимагач (ransomware) — шифрує дані та вимагає викуп за їх відновлення."]],["Запобіжні заходи",["Не відкривати неочікувані вкладення.","Не встановлювати ПЗ з неперевірених джерел.","Своєчасно встановлювати оновлення, затверджені ІТ-службою."]]],x:"Файл «Наказ_про_премії.pdf.exe» відображається як документ, проте розширення .exe вказує на виконувану програму. Її запуск може призвести до шифрування даних на диску та в мережевих папках."},
+{i:"phone",t:"Соціальна інженерія (social engineering)",b:"Сукупність методів психологічного впливу, спрямованих на те, щоб працівник сам розкрив інформацію з обмеженим доступом або вчинив дію на користь зловмисника.",e:"Дзвінок «з ІТ-служби» з проханням продиктувати код підтвердження з SMS.",d:[["Типові сценарії",["Дзвінок від імені «системного адміністратора» із запитом пароля чи коду підтвердження.","Термінове повідомлення в месенджері від імені керівника з вимогою діяти в обхід процедур."]],["Ознаки маніпуляції",["Штучна терміновість, тиск, апеляція до авторитету.","Прохання порушити встановлений порядок «як виняток»."]],["Порядок дій",["Верифікувати особу співрозмовника через незалежний канал.","Не повідомляти облікові дані та коди підтвердження за жодних обставин."]]],x:"«Добрий день, це Олег з ІТ-служби. Оновлюємо поштовий сервер, зараз надійде SMS — продиктуйте код». Код підтвердження є другим фактором автентифікації; його розкриття надає повний доступ до облікового запису."},
+{i:"wifi",t:"Незахищені бездротові мережі",b:"Публічні Wi-Fi-мережі без шифрування дають змогу перехоплювати трафік користувачів (атака «людина посередині», man-in-the-middle).",e:"Відкрита мережа «Free_WiFi_Vokzal» без пароля на вокзалі.",d:[["Ризики",["Перехоплення облікових даних, листування та службових документів.","Підміна легітимної мережі мережею-двійником (evil twin)."]],["Правила",["Не обробляти службову інформацію через публічні мережі.","Для віддаленого доступу використовувати лише VPN, затверджений установою."]]],x:"На вокзалі доступна мережа «Free_WiFi_Vokzal» без пароля. Створити мережу з такою назвою може будь-хто, отримавши доступ до всього трафіку підключених пристроїв."}]},
+{t:"Автентифікація та паролі",s:"Облікові дані — основний механізм контролю доступу до службових систем.",c:[
+{i:"key",t:"Стійкість пароля",b:"Стійкість пароля визначається його довжиною, різноманітністю символів і непередбачуваністю. Особисті дані знижують стійкість до підбору.",e:"«Rivne2024» — низька стійкість; «m7#Qv!2xL$9pTz» — висока.",d:[["Вимоги",["Довжина — щонайменше 12 символів; збільшення довжини підвищує стійкість суттєвіше, ніж ускладнення.","Поєднання великих і малих літер, цифр та спеціальних символів.","Відсутність персональних даних: імен, дат народження, номерів телефонів."]]],x:"Низька стійкість: «Rivne2024», «Olena1985», «qwerty123». Висока: «m7#Qv!2xL$9pTz» — 14 символів, що поєднують великі й малі літери, цифри та спецсимволи без слів і персональних даних. Такий пароль зберігають у менеджері паролів, а не запам’ятовують.",p:"Паролі з персональними даними підбирають найшвидше."},
+{i:"copy",t:"Унікальність паролів",b:"Повторне використання пароля дає змогу зловмиснику за одним витоком отримати доступ до кількох систем (атака credential stuffing).",e:"Пароль з інтернет-магазину потрапив у витік — і підійшов до службової пошти.",d:[["Обґрунтування",["Компрометація одного сервісу не має поширюватися на інші облікові записи."]],["Правило",["Окремий пароль для кожного службового облікового запису.","Заборона використання службових паролів в особистих сервісах."]]],x:"Базу даних інтернет-магазину зламано, облікові дані опубліковано. Зловмисники автоматизовано перевіряють ті самі пари «логін — пароль» у службових системах."},
+{i:"lock",t:"Зберігання облікових даних",b:"Облікові дані зберігають лише в захищеному вигляді. Записи у відкритому доступі нівелюють будь-яку стійкість пароля.",e:"Стікер із паролем на моніторі або файл «паролі.docx» на робочому столі.",d:[["Неприпустимо",["Зберігати паролі у відкритому вигляді на папері, у файлах, нотатках чи онлайн-сервісах."]],["Рекомендовано",["Використовувати затверджений установою менеджер паролів, що зберігає дані в зашифрованому вигляді."]]],x:"Неприпустимо: стікер на моніторі, нотатка в телефоні, файл «паролі.docx». Рекомендовано: менеджер паролів, затверджений установою."},
+{i:"shield",t:"Багатофакторна автентифікація (MFA)",b:"Підтвердження особи двома й більше незалежними факторами: знанням (пароль), володінням (телефон, токен) або біометрією.",e:"Пароль скомпрометовано, проте вхід неможливий без коду з телефону власника.",d:[["Принцип дії",["Після введення пароля система вимагає додатковий фактор: одноразовий код або підтвердження в застосунку.","Компрометація одного фактора не надає доступу до облікового запису."]],["Вимоги",["Увімкнути MFA для всіх сервісів, що її підтримують.","Змінювати пароль невідкладно в разі підозри на компрометацію."]]],x:"Зловмисник отримав пароль працівника, проте під час входу система запитує одноразовий код із застосунку на телефоні власника. Без другого фактора автентифікація неможлива."}]},
+{t:"Електронна пошта",s:"Електронна пошта — найпоширеніший вектор первинного проникнення.",c:[
+{i:"alert",t:"Ознаки фішингового листа",b:"Невідповідність домену відправника, мовні помилки, штучна терміновість та запит конфіденційних даних — сукупні індикатори фішингу.",e:"«ТЕРМІНОВО! Ваш обліковий запис буде заблоковано через 24 години».",d:[["Індикатори",["Домен відправника імітує офіційний, але містить відхилення (r0da замість roda).","Мовні помилки, нетиповий стиль, відсутність реквізитів.","Вимога негайних дій під загрозою санкцій.","Запит паролів, платіжних чи персональних даних."]]],x:"Тема: «ТЕРМІНОВО!!! Блокування облікового запису». Відправник: admin@r0da-gov.com (цифра «0» замість літери «о»). Текст містить помилки та вимогу підтвердити пароль."},
+{i:"link",t:"Перевірка посилань",b:"Текст посилання може не збігатися з фактичною адресою. Справжню адресу видно під час наведення курсора, без переходу.",e:"Текст «portal.gov.ua», фактична адреса — «portal-gov-ua.login-check.top».",d:[["Правила",["Не переходити за посиланнями з підозрілих листів.","Перевіряти фактичну адресу наведенням курсора.","Відкривати ресурси установи, вводячи адресу вручну або через збережені закладки."]]],x:"У листі відображено «portal.gov.ua», проте під час наведення курсора видно адресу «portal-gov-ua.login-check.top». Домен верхнього рівня та структура адреси свідчать про підробку."},
+{i:"clip",t:"Вкладення",b:"Вкладення є основним каналом доставки шкідливого ПЗ. Неочікуваний файл потребує верифікації навіть від відомого відправника.",e:"Лист від колеги лише з архівом «Документи.zip» без пояснень.",d:[["Правила",["Не відкривати вкладення від невідомих відправників.","Неочікуваний файл від відомого адресата верифікувати через інший канал: обліковий запис відправника міг бути скомпрометований."]]],x:"Від колеги надходить лист з архівом «Документи.zip» і словом «Терміново». Телефонна перевірка засвідчує, що колега листа не надсилав: його обліковий запис скомпрометовано."},
+{i:"inbox",t:"Гігієна поштової скриньки",b:"Розмежування службового й особистого листування, захищене з’єднання та своєчасне інформування про інциденти знижують ризики.",e:"Службову адресу використали для реєстрації на сторонньому сайті — після витоку бази надходить фішинг.",d:[["Правила",["Розмежовувати службове й особисте листування.","Не використовувати службову адресу для реєстрації на сторонніх ресурсах.","Не працювати з поштою через публічні мережі без VPN.","Своєчасно оновлювати ОС, браузер і антивірусне ПЗ."]],["У разі інциденту",["Про фішинговий лист чи підозру на компрометацію невідкладно повідомити ІТ-службу."]]],x:"Службову адресу використано для реєстрації на сайті доставки їжі. Після витоку бази даних цього сайту на скриньку почали надходити спам і цільові фішингові листи."}]},
+{t:"Робота з інформацією",s:"Кожен працівник несе персональну відповідальність за інформацію, яку обробляє.",c:[
+{i:"tag",t:"Класифікація інформації",b:"Законодавство розрізняє відкриту інформацію та інформацію з обмеженим доступом: конфіденційну, таємну та службову.",e:"Графік прийому громадян — відкрита інформація; паспортні дані заявника — конфіденційна.",d:[["Види інформації з обмеженим доступом",["Конфіденційна — зокрема інформація про фізичну особу (персональні дані).","Таємна — державна та інша передбачена законом таємниця.","Службова — інформація, віднесена до такої в установленому порядку (гриф «Для службового користування»)."]],["Нормативна база",["Закон України «Про інформацію», ст. 21.","Закон України «Про захист персональних даних» від 01.06.2010 № 2297-VI."]]],x:"Графік прийому громадян — відкрита інформація. Паспортні дані та адреса заявника — конфіденційна інформація (персональні дані). Документи з грифом «ДСК» — службова інформація, яка обробляється лише в системах, що мають відповідний захист."},
+{i:"server",t:"Зберігання інформації",b:"Інформацію з обмеженим доступом зберігають лише на службових ресурсах із контрольованим доступом; використання особистих пристроїв і сервісів неприпустиме.",e:"Скан звернення громадянина — у мережевій папці відділу, а не в особистому Google Drive.",d:[["Електронні носії",["Службові сервери, зашифровані мережеві диски, затверджені сховища.","Заборона зберігання на особистих пристроях і в особистих хмарних сервісах.","Шифрування даних перед перенесенням на знімні носії.","Регулярне резервне копіювання."]],["Фізичний захист",["Не залишати документи без нагляду.","Зберігати паперові носії в сейфах, знімні носії — у захищених місцях.","Блокувати робочу станцію, залишаючи робоче місце (Win + L)."]]],x:"Неприпустимо: скан звернення громадянина збережено в особистому Google Drive, щоб «доопрацювати вдома». Належно: файл розміщено в мережевій папці відділу з обмеженим доступом."},
+{i:"send",t:"Передача інформації",b:"Інформацію з обмеженим доступом передають лише захищеними службовими каналами. Особисті поштові скриньки, публічні хмари та месенджери неприпустимі.",e:"Список заявників — службовою поштою, а не через Viber.",d:[["Допустимі канали",["Службова електронна пошта із захистом.","Затверджені установою захищені засоби обміну.","Зашифровані знімні носії; пароль до них передається окремим каналом."]],["Неприпустимі канали",["Особиста електронна пошта.","Публічні хмарні сервіси (Google Drive, Dropbox).","Месенджери загального користування (Telegram, Viber)."]],["Нормативна база",["Закон України «Про захист персональних даних» від 01.06.2010 № 2297-VI."]]],x:"Неприпустимо: сфотографувати список заявників і надіслати в Viber чи Telegram. Належно: передати файл службовою поштою адресату, який має право доступу.",p:"Перед передачею переконайтеся, що одержувач має право доступу до інформації."},
+{i:"trash",t:"Знищення інформації",b:"Видалення файлу до «Кошика» не знищує даних. Інформацію з обмеженим доступом знищують гарантовано: спеціальним ПЗ або шредером.",e:"Чернетки з персональними даними — у шредер, а не до кошика для сміття.",d:[["Правила",["Електронні носії — гарантоване стирання спеціалізованим ПЗ.","Паперові носії — знищення шредером.","Дотримання затверджених в установі процедур знищення."]],["Відповідальність",["Про втрату чи компрометацію інформації невідкладно повідомити керівника та ІТ-службу."]]],x:"Неприпустимо: роздруківки з персональними даними викинуто до кошика для сміття. Належно: знищення шредером; для файлів — гарантоване стирання спеціалізованим ПЗ."}]},
+{t:"Захист пристроїв і мереж",s:"Незахищений пристрій — точка входу до інфраструктури установи.",c:[
+{i:"refresh",t:"Оновлення та антивірусний захист",b:"Оновлення усувають відомі вразливості, а антивірусне ПЗ виявляє шкідливий код. Відкладене оновлення залишає систему вразливою.",e:"Оновлення Windows відкладали тиждень — увесь цей час відома вразливість лишалася відкритою.",d:[["Правила",["Встановлювати оновлення ОС і ПЗ, затверджені ІТ-службою, без зволікань.","Не вимикати антивірусне та антишпигунське ПЗ.","Своєчасно оновлювати браузери — поширений вектор атак."]]],x:"Протягом тижня працівник обирав «Нагадати пізніше». Увесь цей час система лишалася вразливою до експлойтів, що вже активно використовуються зловмисниками."},
+{i:"phone2",t:"Блокування та шифрування",b:"Блокування екрана, шифрування носіїв і віддалене стирання даних захищають інформацію в разі втрати чи викрадення пристрою.",e:"Ноутбук забуто в таксі — завдяки шифруванню диска дані залишилися недоступними.",d:[["Заходи",["Блокування екрана надійним кодом або біометрією.","Повне шифрування носіїв даних.","Функції віддаленого визначення місцеперебування та стирання даних.","Постійний контроль за пристроями поза службовими приміщеннями."]]],x:"Службовий ноутбук залишено в таксі. Диск зашифровано, вхід захищено паролем, тож особа, яка його знайшла, не має доступу до службової інформації."},
+{i:"grid",t:"Застосунки та резервне копіювання",b:"Принцип мінімальних привілеїв поширюється і на застосунки: надмірні дозволи створюють ризик витоку. Резервні копії забезпечують відновлення даних.",e:"Застосунок «Ліхтарик» запитує доступ до контактів і SMS — його слід видалити.",d:[["Правила",["Регулярно переглядати й обмежувати дозволи застосунків.","Встановлювати застосунки лише з офіційних джерел.","Регулярно створювати резервні копії на затверджених носіях або у сховищах."]]],x:"Застосунок-ліхтарик запитує доступ до контактів, SMS і мікрофона. Такі дозволи не відповідають його функціям і свідчать про можливий збір даних."},
+{i:"home",t:"Віддалена робота",b:"Доступ до службових ресурсів поза приміщенням установи — лише через VPN. Домашній маршрутизатор має бути налаштований безпечно.",e:"Домашній роутер досі має заводські облікові дані «admin/admin».",d:[["Підключення",["Доступ до службової мережі — виключно через VPN."]],["Налаштування маршрутизатора",["Протокол шифрування WPA3 або WPA2 (WEP і WPA застарілі).","Заміна заводських облікових даних.","Вимкнення WPS та окрема гостьова мережа.","Регулярне оновлення мікропрограми."]]],x:"Домашній маршрутизатор використовує заводські облікові дані «admin/admin». Будь-хто в зоні покриття може змінити налаштування та перехоплювати трафік."}]},
+{t:"Реагування на кіберінциденти",s:"Своєчасне повідомлення про інцидент мінімізує його наслідки.",c:[
+{i:"eye",t:"Ознаки кіберінциденту",b:"Кіберінцидент — подія, що загрожує доступності, цілісності чи конфіденційності інформації. Про будь-яку підозрілу подію слід повідомляти.",e:"Файли отримали розширення «.locked», з’явилася вимога викупу.",d:[["Підстави для повідомлення",["Підозрілий лист, дзвінок чи повідомлення.","Нетипова поведінка робочої станції.","Шифрування файлів або вимога викупу.","Введення облікових даних на підозрілому ресурсі."]]],x:"Файл «Звіт.docx» перейменовано на «Звіт.docx.locked», на робочому столі з’явився файл «ЯК_ПОВЕРНУТИ_ФАЙЛИ.txt». Це ознаки дії програми-вимагача; потрібне невідкладне повідомлення."},
+{i:"plug",t:"Компрометація робочої станції",b:"Першочерговий захід — ізоляція пристрою від мережі, щоб запобігти поширенню шкідливого коду на інші системи.",e:"ПК самостійно відкриває вікна — від’єднайте кабель і повідомте ІТ-службу.",d:[["Порядок дій",["Від’єднати пристрій від мережі: мережевий кабель, Wi-Fi.","Не намагатися усунути загрозу самостійно.","Повідомити відповідальну особу з кіберзахисту та дочекатися вказівок."]]],x:"Робоча станція самостійно відкриває вікна, курсор переміщується без участі користувача. Послідовність: 1) від’єднати мережевий кабель; 2) вимкнути Wi-Fi; 3) повідомити ІТ-службу."},
+{i:"key",t:"Компрометація облікових даних",b:"У разі введення пароля на підозрілому ресурсі слід невідкладно змінити його та повідомити ІТ-службу, навіть за відсутності видимих наслідків.",e:"Пароль введено на «сторінці входу» з листа — змініть його негайно.",d:[["Порядок дій",["Змінити пароль скомпрометованого облікового запису з іншого, надійного пристрою.","Змінити цей пароль в усіх сервісах, де він використовувався.","Повідомити ІТ-службу та безпосереднього керівника."]]],x:"Працівник перейшов за посиланням із листа та ввів пароль. Пароль слід змінити негайно з іншого пристрою та повідомити ІТ-службу: зловмисник може скористатися ним із затримкою."},
+{i:"user",t:"Порядок інформування",b:"Про інцидент повідомляють безпосереднього керівника та відповідальну особу з кіберзахисту. На національному рівні функціонує CERT-UA.",e:"«О 10:15 відкрито вкладення з підозрілого листа; ПК від’єднано від мережі».",d:[["В установі",["Безпосередній керівник.","Відповідальна особа з кіберзахисту / ІТ-служба."]],["На національному рівні",["CERT-UA — національна команда реагування на кіберінциденти, кібератаки, кіберзагрози, діяльність якої забезпечує Держспецзв’язку (cert.gov.ua)."]],["Нормативна база",["Закон України «Про основні засади забезпечення кібербезпеки України» від 05.10.2017 № 2163-VIII."]]],x:"«Олена Коваль, відділ звернень. О 10:15 відкрито вкладення з листа від admin@r0da-gov.com. Після цього робоча станція працює нестабільно. Від мережі від’єднано». Повідомлення має містити час, опис події та вжиті заходи.",p:"Людський чинник — найвразливіша ланка. Пильність працівника — ключовий елемент захисту."}]}
+];
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const Q0=[
+{q:"Надійшов лист від імені «ІТ-відділу» з вимогою пройти автентифікацію за посиланням через переповнення скриньки. Яка дія відповідає вимогам кібергігієни?",o:["Пройти автентифікацію, щоб не втратити листування","Надіслати пароль у відповідь на лист","Не переходити за посиланням, верифікувати запит незалежним каналом і повідомити ІТ-службу"],a:2,w:"Це типовий фішинг: легітимні служби не запитують облікові дані електронною поштою."},
+{q:"Який із паролів має найвищу стійкість до підбору?",o:["Rivne2024","Olena1985","m7#Qv!2xL$9pTz"],a:2,w:"Довгий пароль з літер різних регістрів, цифр і спецсимволів без слів і персональних даних має найвищу стійкість."},
+{q:"Що з переліченого є ознакою фішингового листа?",o:["Лист містить підпис і контактні дані відправника","Вимога терміново підтвердити пароль під загрозою блокування облікового запису","Лист надійшов у робочий час"],a:1,w:"Штучна терміновість і запит облікових даних — ключові індикатори фішингу."},
+{q:"Вкладення «Наказ_про_премії.pdf.exe» є…",o:["документом формату PDF","виконуваним файлом, потенційно шкідливим","архівом із документами"],a:1,w:"Розширення .exe позначає виконуваний файл; подвійне розширення — типовий прийом маскування."},
+{q:"Що таке багатофакторна автентифікація (MFA)?",o:["Використання кількох паролів до одного облікового запису","Підтвердження особи двома й більше незалежними факторами — наприклад, паролем і кодом із телефону","Регулярна зміна пароля"],a:1,w:"MFA поєднує незалежні фактори; компрометація одного з них не надає доступу."},
+{q:"Особа, що представляється працівником ІТ-служби, просить продиктувати код із SMS. Ваші дії?",o:["Продиктувати код","Відмовити та верифікувати особу через незалежний канал зв’язку","Надіслати код у месенджер"],a:1,w:"Код підтвердження — другий фактор автентифікації; його розкриття надає доступ до облікового запису."},
+{q:"Чи допустимо передавати список заявників через Viber?",o:["Так, за умови подальшого видалення","Ні, лише захищеними службовими каналами","Так, у закритому чаті"],a:1,w:"Персональні дані передаються лише захищеними службовими каналами; месенджери загального користування неприпустимі."},
+{q:"Як належить знищувати паперові документи з персональними даними?",o:["Викидати до кошика","Знищувати шредером відповідно до затвердженої процедури","Забирати додому"],a:1,w:"Паперові носії з інформацією з обмеженим доступом підлягають гарантованому знищенню."},
+{q:"Як здійснюється доступ до службових ресурсів під час віддаленої роботи?",o:["Через публічну Wi-Fi-мережу","Через VPN, затверджений установою","Через пересилання файлів на особисту пошту"],a:1,w:"VPN забезпечує шифрування з’єднання зі службовою мережею."},
+{q:"Файли отримали розширення «.locked», з’явилася вимога викупу. Першочергова дія?",o:["Ізолювати пристрій від мережі та повідомити ІТ-службу","Перезавантажити комп’ютер","Сплатити викуп"],a:0,w:"Ізоляція запобігає поширенню програми-вимагача; про кіберінцидент слід повідомити невідкладно."}];
+const ICN={mail:"Лист",bug:"Вірус",phone:"Телефон",wifi:"Wi-Fi",key:"Ключ",copy:"Копії",lock:"Замок",shield:"Щит",alert:"Увага",link:"Посилання",clip:"Скріпка",inbox:"Скринька",tag:"Мітка",server:"Сервер",send:"Надіслати",trash:"Кошик",refresh:"Оновлення",phone2:"Смартфон",grid:"Застосунки",home:"Дім",plug:"Кабель",eye:"Око",user:"Людина"};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const hsh=s=>'k'+[...String(s)].reduce((h,ch)=>(h*31+ch.charCodeAt(0))|0,7).toString(36);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const DEF={site:{title:"Пам’ятка з кібергігієни",lead:"Базові правила кібергігієни для державних службовців: типові загрози, захист облікових даних та інформації, порядок дій у разі кіберінциденту."},topics:T,quiz:Q0,contact:{it:"",extra:""}};
+function norm(d){
+  if(!d||!Array.isArray(d.topics))throw new Error('bad');
+  d.site=Object.assign({title:'',lead:''},d.site||{});
+  d.contact=Object.assign({it:'',extra:''},d.contact||{});
+  d.quiz=(Array.isArray(d.quiz)?d.quiz:[]).map(q=>({q:String(q.q||''),o:(Array.isArray(q.o)?q.o:[]).map(String),a:Math.max(0,+q.a||0),w:String(q.w||'')}));
+  d.topics=d.topics.map(tp=>({t:String(tp.t||''),s:String(tp.s||''),c:(Array.isArray(tp.c)?tp.c:[]).map(c=>({k:c.k||hsh(c.t),i:ICN[c.i]?c.i:'shield',t:String(c.t||''),b:String(c.b||''),e:String(c.e||''),x:String(c.x||''),p:String(c.p||''),d:(Array.isArray(c.d)?c.d:[]).map(b=>[String(b[0]||''),(Array.isArray(b[1])?b[1]:[]).map(String)])}))}));
+  return d;
+}
+function fromJson(j){return norm({site:{title:j.site?.title,lead:j.site?.lead},contact:{it:j.contact?.it,extra:j.contact?.extra},
+ topics:(j.topics||[]).map(t=>({t:t.title,s:t.subtitle,c:(t.cards||[]).map(c=>({i:c.icon,t:c.title,b:c.short,e:c.example,x:c.example_full,p:c.tip,d:(c.details||[]).map(d=>[d.heading,d.items||[]])}))})),
+ quiz:(j.quiz||[]).map(q=>({q:q.question,o:q.options||[],a:(+q.correct||1)-1,w:q.explanation}))})}
+let D=norm(clone(DEF));let ALL=[];
+const rebuild=()=>{ALL=[];D.topics.forEach((tp,ti)=>tp.c.forEach((c,ci)=>ALL.push({...c,ti,id:`c-${ti+1}-${ci+1}`})))};
+let read=new Set();
+try{read=new Set(JSON.parse(localStorage.getItem('kh-read3')||'[]'))}catch(e){}
+const saveRead=()=>{try{localStorage.setItem('kh-read3',JSON.stringify([...read]))}catch(e){}};
+let topic=-1,query='',canEdit=false;const openT=new Set();
+const $=id=>document.getElementById(id);
+const chips=$('chips'),topics=$('topics');
+// little circuit pattern for card thumbnails
+const pcb=(seed)=>{let s=seed;const r=()=>(s=s*16807%2147483647)/2147483647;let p='';for(let i=0;i<7;i++){const y=12+r()*100,x=110+r()*80,x2=x+40+r()*80;p+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)}H${(x+20).toFixed(0)}L${(x+34).toFixed(0)} ${(y+(r()>.5?14:-14)).toFixed(0)}H${x2.toFixed(0)}" fill="none" stroke="#4FC3F7" stroke-width="1.3"/><circle cx="${x2.toFixed(0)}" cy="${(y+(0)).toFixed(0)}" r="0"/>`;p+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="2.4" fill="#4FC3F7"/>`}return `<svg class="pcb" viewBox="0 0 300 124" preserveAspectRatio="xMidYMid slice">${p}</svg>`};
+function renderChips(){chips.innerHTML=['Усі теми',...D.topics.map(t=>t.t)].map((n,i)=>`<button class="chip${i-1===topic?' on':''}" data-t="${i-1}">${esc(n)}</button>`).join('')}
+const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+const cardTxt=c=>[c.t,c.b,c.e,c.x,c.p,...c.d.flatMap(b=>[b[0],...b[1]])].join(' ').toLowerCase();
+const nCards=n=>{const m=n%10,h=n%100;return n+' '+(m===1&&h!==11?'картка':m>=2&&m<=4&&(h<12||h>14)?'картки':'карток')};
+function render(){
+  const q=query.trim().toLowerCase();let shown=0,hitT=0;
+  topics.innerHTML=D.topics.map((tp,ti)=>{
+    if(!q&&topic>=0&&topic!==ti)return'';
+    const cs=ALL.filter(c=>c.ti===ti);
+    let hits=new Set();
+    if(q){const tm=(tp.t+' '+tp.s).toLowerCase().includes(q);cs.forEach(c=>{if(cardTxt(c).includes(q))hits.add(c.id)});if(!tm&&!hits.size)return'';hitT++}
+    shown+=cs.length;
+    const open=q?true:(topic===ti||openT.has(ti));
+    return `<div class="topic${open?' open':''}" data-ti="${ti}"><button class="th" aria-expanded="${open}" aria-controls="tb${ti}"><span class="tx"><span class="tt">${esc(tp.t)}</span><span class="ts">${esc(tp.s)}</span></span><span class="chev">${CHEV}</span></button><div class="tbody" id="tb${ti}"><div class="grid">${cs.map((c,n)=>`<article class="card${read.has(c.k)?' done':''}${hits.has(c.id)?' hit':''}" id="${c.id}"><div class="thumb">${pcb(ti*31+n*7+3)}<div class="big">${svg(c.i)}</div></div><div class="cb"><h3>${esc(c.t)}</h3><p>${esc(c.b)}</p>${c.e?`<div class="ex"><b>Приклад</b>${esc(c.e)}</div>`:''}<div class="meta"><span>~1 хв</span><span class="read">✓ прочитано</span><button class="more" data-id="${c.id}">Детальніше →</button></div></div></article>`).join('')}</div></div></div>`;
+  }).join('');
+  $('found').textContent=q&&shown?`Знайдено тем: ${hitT}. Картки, де є «${query.trim()}», підсвічено.`:'';
+  $('empty').style.display=shown?'none':'block';
+}
+topics.addEventListener('click',e=>{const h=e.target.closest('.th');if(!h)return;const t=h.closest('.topic'),ti=+t.dataset.ti,on=!t.classList.contains('open');t.classList.toggle('open',on);h.setAttribute('aria-expanded',on);if(on)openT.add(ti);else openT.delete(ti)});
+function progress(){const n=ALL.filter(c=>read.has(c.k)).length;$('pc').textContent=`${n} з ${ALL.length} прочитано`;$('pb').style.width=(ALL.length?n/ALL.length*100:0)+'%';lit()}
+function renderContact(){const c=$('itct');c.innerHTML=D.contact.it?`<span>${esc(D.contact.it)}</span><button data-copy="${esc(D.contact.it)}">Копіювати</button>`:'';if(D.contact.extra){const p=document.createElement('p');p.textContent=D.contact.extra;p.className='note';p.style.width='100%';c.appendChild(p)}}
+function renderAll(){rebuild();if(topic>=D.topics.length)topic=-1;$('h1').textContent=D.site.title;const L=$('lead');L.textContent=D.site.lead;renderChips();render();progress();renderContact();qStart();draw()}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;topic=+b.dataset.t;if(topic>=0)openT.add(topic);renderChips();render()});
+$('q').addEventListener('input',e=>{query=e.target.value;render()});
+// card dialog
+const dlg=$('dlg');let cur=0;
+function openCard(id){
+  cur=ALL.findIndex(c=>c.id===id);if(cur<0)return;const c=ALL[cur];
+  if(!openT.has(c.ti)){openT.add(c.ti);const t=topics.querySelector(`.topic[data-ti="${c.ti}"]`);if(t){t.classList.add('open');t.querySelector('.th').setAttribute('aria-expanded','true')}}
+  $('di').innerHTML=svg(c.i);$('ds').textContent=D.topics[c.ti].t;$('dt').textContent=c.t;
+  $('db').innerHTML=c.d.map(b=>`<h4>${esc(b[0])}</h4><ul>${b[1].map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`).join('')+(c.x?`<div class="ex" style="margin-top:16px"><b>Приклад</b>${esc(c.x)}</div>`:'')+(c.p?`<p class="tip"><b>Головне:</b> ${esc(c.p)}</p>`:'');
+  $('db').scrollTop=0;$('dp').disabled=cur===0;$('dn').disabled=cur===ALL.length-1;
+  if(!dlg.open)dlg.showModal();
+  read.add(c.k);saveRead();progress();const el=$(c.id);if(el)el.classList.add('done');
+}
+topics.addEventListener('click',e=>{const b=e.target.closest('.more');if(b)openCard(b.dataset.id)});
+const closeD=()=>dlg.close();
+$('dx').onclick=closeD;$('dok').onclick=closeD;
+$('dp').onclick=()=>cur>0&&openCard(ALL[cur-1].id);
+$('dn').onclick=()=>cur<ALL.length-1&&openCard(ALL[cur+1].id);
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeD()});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('dn').click();if(e.key==='ArrowLeft')$('dp').click()});
+// test — answers can be changed; results only at the end
+let qi=0,qa=[],qdone=false,qsure=false;const qb=$('qbox');
+function qStart(){qi=0;qa=[];qdone=false;qsure=false;$('qsub').textContent=`${D.quiz.length} запитань за матеріалами пам’ятки. Можна повертатися й змінювати відповіді; правильні відповіді — у підсумку.`;qRender()}
+function qRender(){
+  const L=D.quiz.length;if(!L){qb.innerHTML='<p class="note">Запитань ще немає.</p>';return}
+  const done=qa.filter(a=>a!==undefined).length;
+  if(qdone){const ok=D.quiz.filter((q,i)=>qa[i]===q.a).length;const pct=ok/L;let best=ok;try{best=Math.max(ok,+localStorage.getItem('kh-best')||0);localStorage.setItem('kh-best',best)}catch(e){}
+    qb.innerHTML=`<div class="res"><div class="score">${ok} / ${L}</div><p style="font-size:19px;font-weight:700;margin:10px 0 4px">${pct===1?'Відмінно! Ви добре орієнтуєтеся в кібергігієні.':pct>=.7?'Добрий результат. Перегляньте питання з помилками.':'Варто ще раз переглянути пам’ятку.'}</p><p class="note">Найкращий результат: ${best} / ${L}</p><ol class="rl">${D.quiz.map((q,i)=>{const a=qa[i],y=a===q.a;return `<li class="${y?'y':'n'}"><div class="rq">${i+1}. ${esc(q.q)}</div><div class="ra"><span class="st">${y?'✓ Правильно':a===undefined?'✗ Без відповіді':'✗ Неправильно'}</span></div>${!y&&a!==undefined?`<div class="ra">Ваша відповідь: ${esc(q.o[a]||'')}</div>`:''}<div class="ra">Правильна відповідь: <b>${esc(q.o[q.a]||'')}</b></div>${q.w?`<div class="rw">${esc(q.w)}</div>`:''}</li>`}).join('')}</ol><div class="cta" style="margin-top:20px"><button class="btn p" id="qre">Пройти ще раз</button><a class="btn" href="#pamyatka">До пам’ятки</a></div></div>`;
+    $('qre').onclick=()=>{qStart();window.scrollTo(0,0)};return}
+  const q=D.quiz[qi],ans=qa[qi],last=qi===L-1,miss=D.quiz.map((x,i)=>qa[i]===undefined?i+1:0).filter(Boolean);
+  qb.innerHTML=`<div class="qtop"><span>Питання ${qi+1} з ${L}</span><span>Відповідей: ${done} з ${L}</span></div><div class="qbar"><i style="width:${done/L*100}%"></i></div><div class="qdots" aria-label="Перейти до питання">${D.quiz.map((x,i)=>`<button data-go="${i}" class="${qa[i]!==undefined?'a':''}${i===qi?' c':''}" aria-label="Питання ${i+1}">${i+1}</button>`).join('')}</div><p class="qq">${esc(q.q)}</p>${q.o.map((o,j)=>`<button class="opt${ans===j?' sel':''}" data-j="${j}" aria-pressed="${ans===j}"><span class="l">${'АБВГДЕ'[j]||j+1}</span>${esc(o)}</button>`).join('')}${qsure&&miss.length?`<div class="qwarn">Без відповіді лишилися питання: ${miss.join(', ')}. Натисніть «Завершити тест» ще раз, щоб побачити результат, або поверніться до них.</div>`:''}<div class="qnav"><button class="btn" id="qpv"${qi===0?' disabled':''}>← Назад</button>${last?`<button class="btn p" id="qfin">Завершити тест</button>`:`<button class="btn p" id="qnx">Далі →</button>`}</div>`;
+  const pv=$('qpv');if(pv)pv.onclick=()=>{qi--;qsure=false;qRender()};
+  const nx=$('qnx');if(nx)nx.onclick=()=>{qi++;qsure=false;qRender()};
+  const fn=$('qfin');if(fn)fn.onclick=()=>{if(miss.length&&!qsure){qsure=true;qRender();return}qdone=true;qRender();$('v-test').scrollIntoView()};
+}
+qb.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){qi=+g.dataset.go;qsure=false;qRender();return}const b=e.target.closest('.opt');if(!b)return;qa[qi]=+b.dataset.j;qRender()});
+// copy buttons
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Скопійовано'}catch(err){b.textContent='Виділіть вручну'}setTimeout(()=>b.textContent='Копіювати',1800)});
+// hero: circuit + original hacker cat
+const s=null;
+const CAT=`<g id="cat">
+<ellipse cx="0" cy="118" rx="120" ry="14" fill="#000" opacity=".35"/>
+<path d="M70 96c40-6 62-40 46-66-6-10-18-8-16 4 6 28-10 44-38 46z" fill="#13294F" stroke="#4FC3F7" stroke-width="2"/>
+<path d="M-78 112c0-58 30-92 78-92s78 34 78 92z" fill="#0F2347" stroke="#2B4F86" stroke-width="2"/>
+<path d="M-60 112c4-40 26-64 60-64s56 24 60 64" fill="none" stroke="#1A8CFF" stroke-width="2" opacity=".5"/>
+<path d="M-96 44c-14-74 22-136 96-136s110 62 96 136c-24 14-168 14-192 0z" fill="#0F2347" stroke="#2B4F86" stroke-width="2"/>
+<path d="M-80 40c-8-56 20-104 80-104s88 48 80 104" fill="#081936"/>
+<path d="M-62 -20c-6-30 0-62 8-74l30 36M62 -20c6-30 0-62-8-74l-30 36" fill="#1C3D72" stroke="#4FC3F7" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-52 -60l-2-22 16 18M52 -60l2-22-16 18" fill="#4FC3F7" opacity=".55"/>
+<ellipse cx="0" cy="-12" rx="70" ry="58" fill="#1C3D72" stroke="#4FC3F7" stroke-width="2"/>
+<ellipse cx="-26" cy="-18" rx="15" ry="13" fill="#4FC3F7"/><ellipse cx="26" cy="-18" rx="15" ry="13" fill="#4FC3F7"/>
+<ellipse cx="-26" cy="-18" rx="4" ry="11" fill="#06122A"/><ellipse cx="26" cy="-18" rx="4" ry="11" fill="#06122A"/>
+<circle cx="-21" cy="-23" r="2.6" fill="#fff"/><circle cx="31" cy="-23" r="2.6" fill="#fff"/>
+<path d="M-6 4h12l-6 7z" fill="#FF8FB1"/><path d="M0 11v5M0 16c-4 4-10 4-12 0M0 16c4 4 10 4 12 0" fill="none" stroke="#9FD8FF" stroke-width="2" stroke-linecap="round"/>
+<path d="M-40 6l-30-4M-40 12l-30 6M40 6l30-4M40 12l30 6" stroke="#9FD8FF" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+<path d="M-74 122l10-50h128l10 50z" fill="#0A1833" stroke="#4FC3F7" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-90 122h180l-6 10h-168z" fill="#1C3D72" stroke="#4FC3F7" stroke-width="2"/>
+<path d="M0 84l12 5v8c0 8-6 12-12 14-6-2-12-6-12-14v-8z" fill="#1A8CFF"/><path d="M-4 96h8M0 92v8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M-52 104c-8-2-16 4-14 12M52 104c8-2 16 4 14 12" fill="#1C3D72" stroke="#4FC3F7" stroke-width="2"/>
+<path d="M-62 -40c18 10 106 10 124 0" fill="none" stroke="#4FC3F7" stroke-width="1" opacity=".25"/>
+</g>`;
+function draw(){if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;const cx=W/2,cy=H*0.5;let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;const n=Math.max(ALL.length,6),tr=[];const R=Math.min(W,H)*0.3;
+  for(let k=0;k<n;k++){const a=Math.PI*(1.02+k/(n-1)*0.96)+Math.PI*0.0;const side=Math.cos(a);const y0=cy+70+((k%6)-2.5)*14;const x0=cx+side*R*0.55;const x1=cx+side*(R*0.9+rnd()*R*0.5);const y1=y0+(rnd()-.5)*90;const x2=side<0?Math.max(10,x1-30-rnd()*60):Math.min(W-10,x1+30+rnd()*60);tr.push([`M${x0.toFixed(1)} ${y0.toFixed(1)}H${((x0+x1)/2).toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}H${x2.toFixed(1)}`,x2,y1])}
+  const sc=Math.min(W,H)/360;
+  s.innerHTML=`<defs><radialGradient id="gl"><stop offset="0" stop-color="#1A8CFF" stop-opacity=".5"/><stop offset="1" stop-color="#1A8CFF" stop-opacity="0"/></radialGradient></defs><circle cx="${cx}" cy="${cy}" r="${Math.min(W,H)*0.48}" fill="url(#gl)"/>${tr.map((t,k)=>`<path class="tr" data-k="${k}" d="${t[0]}" fill="none" stroke="#1C355F" stroke-width="2"/><circle class="nd" data-k="${k}" cx="${t[1].toFixed(1)}" cy="${t[2].toFixed(1)}" r="4" fill="#06122A" stroke="#1C355F" stroke-width="2"/>`).join('')}<g transform="translate(${cx} ${cy-10*sc}) scale(${sc})">${CAT}</g>`;
+  lit();}
+function lit(){if(!s)return;const n=ALL.filter(c=>read.has(c.k)).length;s.querySelectorAll('.tr').forEach(t=>{const on=+t.dataset.k<n;t.setAttribute('stroke',on?'#1A8CFF':'#1C355F');t.style.filter=on?'drop-shadow(0 0 4px #1A8CFF)':''});s.querySelectorAll('.nd').forEach(t=>{const on=+t.dataset.k<n;t.setAttribute('stroke',on?'#4FC3F7':'#1C355F');t.setAttribute('fill',on?'#4FC3F7':'#06122A')})}
+
+// views
+const VIEWS={pamyatka:'home',cards:'home',test:'test',kiberintsydent:'kiber'};
+function route(){const h=location.hash.slice(1);let v=VIEWS[h]||'home';if(/^c-\d+-\d+$/.test(h))v='home';
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  if(h==='cards'){$('cards').scrollIntoView()}else if(/^c-\d+-\d+$/.test(h)){draw();openCard(h)}else window.scrollTo(0,0);
+  if(v==='home')draw();}
+window.addEventListener('hashchange',route);
+
+renderAll();route();
+fetch('content.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{D=fromJson(j);renderAll();route()}).catch(()=>{});
+}
+</script>
+</body>
+</html>
