@@ -90,6 +90,40 @@ content:
               - name: tip
                 type: text
                 label: Блок «Головне» (необов’язково)
+      - name: alerts
+        type: object
+        label: Актуальні розсилки
+        list: true
+        fields:
+          - name: date
+            type: string
+            label: Дата (РРРР-ММ-ДД, наприклад 2026-12-08)
+          - name: level
+            type: select
+            label: Позначка
+            options:
+              values:
+                - { value: high, label: Важливо }
+                - { value: mid, label: До відома }
+          - name: title
+            type: string
+            label: Заголовок
+          - name: text
+            type: text
+            label: Опис розсилки
+          - name: steps
+            type: string
+            label: Що робити (пункти)
+            list: true
+          - name: trainer
+            type: select
+            label: Посилання на схожий лист у фішинг-тренажері (необов’язково)
+            options:
+              values:
+                - { value: cert, label: Підроблений CERT-UA }
+                - { value: oda, label: «Новини ОДА» з gmx.com }
+                - { value: buh, label: Платіжка для бухгалтерії }
+                - { value: ms, label: Скидання пароля Microsoft }
       - name: quiz
         type: object
         label: Тест
